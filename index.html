@@ -1,548 +1,586 @@
 <!DOCTYPE html>
 <html lang="zh-TW" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>白辰幃老師 | 弄一下工作室執行長</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Montserrat', 'Noto Sans TC', 'sans-serif'],
-                        black: ['Montserrat', 'Noto Sans TC', 'sans-serif'], 
-                    },
-                    colors: {
-                        brandYellow: 'var(--color-brand-yellow)', 
-                        brandBlack: 'var(--color-brand-black)',  
-                        brandWhite: 'var(--color-brand-white)',  
-                    },
-                    borderRadius: {
-                        '4xl': '2.5rem',
-                        '5xl': '3.5rem',
-                        'blob': '40% 60% 70% 30% / 40% 50% 60% 50%', 
-                    },
-                    keyframes: {
-                        shake: {
-                            '0%, 100%': { transform: 'rotate(0deg)' },
-                            '25%': { transform: 'rotate(-5deg)' },
-                            '75%': { transform: 'rotate(5deg)' },
-                        }
-                    },
-                    animation: {
-                        'shake-hover': 'shake 0.3s ease-in-out',
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健行2026年第2期學員線上履歷 ｜ 連結窗口</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+TC:wght@300;400;600;700;900&family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Shippori Mincho"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
+            display: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            editorial: {
+              paper: '#F8F6F0',
+              card: '#FFFFFF',
+              border: '#E3DDD2',
+              line: '#D2C9BB',
+              ink: '#1C1B1A',
+              inkLight: '#4A4844',
+              muted: '#858076',
+              akane: '#A6331C',      /* 日本傳統茜色 */
+              kurogane: '#273138',   /* 鐵黑 */
+              matcha: '#4A5B4D',     /* 抹茶色 */
+              sand: '#EFECE4',
+              gold: '#BFA15F'
             }
+          },
+          letterSpacing: {
+            magazine: '0.3em',
+            spread: '0.45em',
+          }
         }
-    </script>
-    
-    <style>
-        /* 1. 建立 :root 存放全域 CSS 變數 */
-        :root {
-            --color-brand-yellow: #F9A826;
-            --color-brand-black: #0A0A0A;
-            --color-brand-white: #F4F4F4;
-        }
+      }
+    }
+  </script>
 
-        body {
-            background-color: var(--color-brand-white);
-            color: var(--color-brand-black);
-            overflow-x: hidden;
-        }
+  <style>
+    :root {
+      --editorial-paper: #F8F6F0;
+      --editorial-border: #E3DDD2;
+      --editorial-ink: #1C1B1A;
+      --editorial-akane: #A6331C;
+    }
 
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-        }
-        
-        .marquee-content {
-            display: inline-block;
-        }
-        
-        /* 建立不規則的抖動與左右平移軌跡 */
-        @keyframes erratic-marquee {
-          0%   { transform: translate(-25%, 0px); }
-          15%  { transform: translate(-32%, -8px); }
-          30%  { transform: translate(-15%, 5px); }
-          45%  { transform: translate(-38%, -3px); }
-          60%  { transform: translate(-20%, 12px); }
-          75%  { transform: translate(-45%, -6px); }
-          90%  { transform: translate(-12%, 4px); }
-          100% { transform: translate(-25%, 0px); }
-        }
+    /* Traditional vertical writing mode */
+    .vertical-rl {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
 
-        /* 將動畫掛載到 marquee-content 上 */
-        .animate-erratic {
-          /* 持續時間 6秒，時間函數用 ease-in-out 讓轉折平滑，無限循環 */
-          animation: erratic-marquee 6s ease-in-out infinite;
-          
-          /* 確保沒有掛載動畫時的起始位置一致，防止閃爍 */
-          transform: translateX(-25%);
-          will-change: transform; /* 提示瀏覽器啟動 GPU 加速 */
-        }
+    /* Magazine fine grid paper background */
+    .magazine-bg {
+      background-color: #F8F6F0;
+      background-image: 
+        linear-gradient(to right, rgba(210, 201, 187, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(210, 201, 187, 0.25) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
 
-        .crosshair {
-            position: relative;
-            /* 3. 將 px 轉為 rem (1.5rem = 24px) */
-            width: 1.5rem;
-            height: 1.5rem;
-        }
-        .crosshair::before, .crosshair::after {
-            content: '';
-            position: absolute;
-            background-color: currentColor;
-        }
-        /* 3. 將 px 轉為 rem (0.0625rem = 1px) */
-        .crosshair::before { top: 50%; left: 0; width: 100%; height: 0.0625rem; transform: translateY(-50%); }
-        .crosshair::after { left: 50%; top: 0; height: 100%; width: 0.0625rem; transform: translateX(-50%); }
+    /* Hanko Seal Stamp */
+    .hanko-stamp {
+      border: 1.5px solid #A6331C;
+      color: #A6331C;
+      font-family: "Shippori Mincho", "Noto Serif TC", serif;
+      position: relative;
+      background: radial-gradient(circle, rgba(166, 51, 28, 0.06) 0%, transparent 80%);
+      box-shadow: inset 0 0 4px rgba(166, 51, 28, 0.15);
+    }
 
-        .shape-image {
-            /* 3. 將 px 轉為 rem (2.5rem = 40px, 7.5rem = 120px) */
-            border-radius: 2.5rem;
-            border-top-left-radius: 7.5rem;
-            border-bottom-right-radius: 7.5rem;
-        }
-    </style>
+    /* Editorial card border and hover animations */
+    .magazine-card {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .magazine-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px -12px rgba(28, 27, 26, 0.1);
+      border-color: #A6331C;
+    }
+
+    /* Custom smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D2C9BB;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A6331C;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-brandYellow selection:text-black">
 
-    <nav class="w-full px-6 py-6 md:px-12 flex justify-between items-center z-50 relative">
-        <div class="text-2xl font-black tracking-tighter">BCW.</div>
-        <div class="hidden md:flex space-x-8 text-sm font-bold uppercase tracking-widest">
-            <a href="#home" class="hover:text-brandYellow transition">Home</a>
-            <a href="#about" class="hover:text-brandYellow transition">About</a>
-            <a href="#skills" class="hover:text-brandYellow transition">Skills</a>
-            <a href="#works" class="hover:text-brandYellow transition">Portfolio</a>
+<body class="magazine-bg font-sans text-editorial-ink min-h-screen flex flex-col antialiased selection:bg-editorial-akane selection:text-white">
+
+  <!-- Top Global Header -->
+  <header class="border-b border-editorial-border bg-editorial-paper/95 backdrop-blur-md sticky top-0 z-30 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      
+      <!-- Left: Hanko Brand & Magazine Volume info -->
+      <div class="flex items-center space-x-4">
+        <div class="hanko-stamp w-11 h-11 rounded-sm flex items-center justify-center font-bold text-xs tracking-tight leading-tight select-none shrink-0">
+          健行<br>貳期
         </div>
-    </nav>
-
-    <!-- 主體內容使用 main 包覆 (Semantic HTML) -->
-    <main>
-        <header id="home" class="w-full pt-10 pb-20 px-6 md:px-12 relative">
-            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
-                
-                <div class="w-full lg:w-1/2 text-left z-20">
-                    <h1 class="text-6xl md:text-8xl lg:text-[110px] font-black leading-[0.85] tracking-tighter mb-8 uppercase">
-                        Design<br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandBlack via-brandYellow to-gray-500">& Tech.</span>
-                    </h1>
-                    
-                    <p class="text-lg md:text-xl text-gray-600 max-w-md mb-10 font-medium leading-relaxed border-l-4 border-brandYellow pl-6">
-                        白辰幃老師.<br>
-                        現任職務：弄一下工作室 執行長。<br>
-                        深耕視覺設計、社群行銷與教學領域，近期更致力於推廣 AI 科技應用與高效工作流。
-                    </p>
-                </div>
-
-                <!-- 右側線條與幾何修飾區塊 (Design & Tech 風格) -->
-                <div class="w-full lg:w-1/2 relative h-64 lg:h-[450px] hidden md:flex justify-center items-center opacity-90 hover:opacity-100 transition-opacity duration-700 select-none pointer-events-none">
-                    <div class="relative w-full max-w-[400px] aspect-square">
-                        
-                        <!-- 背景網格線 -->
-                        <div class="absolute inset-0 grid grid-cols-4 grid-rows-4 border border-gray-100">
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100 relative">
-                                <div class="absolute -right-[4px] -bottom-[4px] w-2 h-2 bg-brandBlack rounded-full z-10"></div>
-                            </div>
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100"></div>
-                            <div class="border-r border-b border-gray-100 relative">
-                                <div class="absolute -right-[4px] -bottom-[4px] w-2 h-2 bg-brandYellow rounded-full z-10"></div>
-                            </div>
-                            <div class="border-b border-gray-100"></div>
-                            <div class="border-r border-gray-100"></div>
-                            <div class="border-r border-gray-100"></div>
-                            <div class="border-r border-gray-100"></div>
-                            <div></div>
-                        </div>
-                        
-                        <!-- 裝飾圓形 (Tech/UI 感) -->
-                        <div class="absolute top-[10%] right-[5%] w-40 h-40 border-[2px] border-gray-300 rounded-full border-dashed animate-[spin_20s_linear_infinite]"></div>
-                        <div class="absolute bottom-[15%] left-[5%] w-20 h-20 border-[6px] border-brandBlack rounded-full"></div>
-                        <div class="absolute top-[40%] right-[30%] w-8 h-8 bg-brandYellow rounded-full opacity-80"></div>
-                        
-                        <!-- 粗體幾何線條 (Design 感) -->
-                        <div class="absolute top-[30%] -left-[10%] w-[110%] h-[4px] bg-brandBlack transform -rotate-12 origin-left"></div>
-                        <div class="absolute top-[60%] left-[10%] w-[70%] h-[16px] bg-brandYellow transform rotate-3 origin-left"></div>
-                        
-                        <!-- 十字準星裝飾 (呼應 About 區塊) -->
-                        <div class="absolute bottom-[5%] right-[20%] crosshair text-gray-400 scale-150"></div>
-                        <div class="absolute top-[20%] left-[25%] crosshair text-gray-300 scale-110"></div>
-                    </div>
-                </div>
-
-            </div>
-        </header>
-
-        <div class="w-full bg-brandBlack text-brandWhite py-4 overflow-hidden border-y border-gray-800 z-20 relative">
-            <div class="marquee-container text-6xl md:text-8xl font-black tracking-tighter uppercase opacity-90">
-                <div class="marquee-content flex gap-8 animate-erratic">
-                    <span>about.</span><span>about.</span><span>about.</span><span>about.</span><span>about.</span>
-                    <span>about.</span><span>about.</span><span>about.</span><span>about.</span><span>about.</span>
-                    <span>about.</span><span>about.</span><span>about.</span><span>about.</span><span>about.</span>
-                </div>
-            </div>
+        <div class="border-l border-editorial-border pl-4">
+          <div class="flex items-center space-x-2">
+            <span class="text-[10px] uppercase font-display tracking-widest text-editorial-akane font-semibold">UCHIA COHORT 02</span>
+            <span class="text-editorial-line">/</span>
+            <span class="text-[10px] font-mono text-editorial-muted">DIRECTORY 2026</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-serif font-bold text-editorial-ink tracking-wider flex items-center gap-2">
+            <span>健行2026年第2期學員線上履歷</span>
+          </h1>
         </div>
+      </div>
 
-        <section id="about" class="w-full py-24 px-6 md:px-12 bg-brandBlack text-brandWhite relative overflow-hidden">
-            <div class="absolute top-12 left-12 crosshair text-gray-700 opacity-50"></div>
-            <div class="absolute bottom-12 right-12 crosshair text-gray-700 opacity-50"></div>
-            
-            <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-16 relative z-10">
-                <div class="w-full md:w-1/3">
-                    <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-4">Experience<br>& Bio</h2>
-                    <div class="w-16 h-2 bg-brandYellow mb-8"></div>
-                </div>
-                
-                <div class="w-full md:w-2/3 space-y-6 text-xl text-gray-300 font-medium leading-relaxed">
-                    <ul class="list-disc pl-6 space-y-4 marker:text-brandYellow">
-                        <li>淡江大學 職涯輔導組 組員</li>
-                        <li>三民輔考集團 美術編輯</li>
-                        <li>蒔蘿香草餐廳 行銷美編</li>
-                        <li>淡江大學 電腦繪圖設計認證研習 講師</li>
-                        <li>德霖技術學院 教學助理培訓課程 講師</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="w-full py-24 px-6 md:px-12 bg-brandYellow relative overflow-hidden z-20">
-            <div class="absolute inset-0 opacity-10 flex justify-center items-center pointer-events-none overflow-hidden">
-                <span class="text-[120px] md:text-[250px] font-black tracking-tighter whitespace-nowrap text-brandBlack">TOOLKIT.</span>
-            </div>
-            
-            <div class="relative z-10 max-w-6xl mx-auto flex flex-col items-center justify-center space-y-12">
-                <div class="text-center">
-                    <h2 class="text-4xl md:text-5xl font-black text-brandBlack uppercase tracking-tighter mb-4">Side Projects</h2>
-                    <div class="w-16 h-2 bg-brandBlack mx-auto mb-4"></div>
-                    <p class="text-brandBlack/80 font-bold tracking-widest uppercase text-sm">實驗室與實用工具</p>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-                    
-                    <a href="https://skypai0326.github.io/portfolio2026/ps-shortcut.html" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col items-center justify-center p-8 bg-brandBlack text-brandWhite rounded-[30px] overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-48">
-                        <span class="absolute inset-0 w-full h-full bg-white scale-0 group-hover:scale-110 transition-transform duration-500 ease-out origin-center rounded-[30px]"></span>
-                        <span class="relative z-10 flex flex-col items-center gap-3 group-hover:text-black transition-colors duration-300">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            <span class="font-bold text-lg text-center">PS 快捷鍵工具</span>
-                        </span>
-                    </a>
-
-                    <a href="https://skypai0326.github.io/portfolio2026/snake.html" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col items-center justify-center p-8 bg-brandBlack text-brandWhite rounded-[30px] overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-48">
-                        <span class="absolute inset-0 w-full h-full bg-white scale-0 group-hover:scale-110 transition-transform duration-500 ease-out origin-center rounded-[30px]"></span>
-                        <span class="relative z-10 flex flex-col items-center gap-3 group-hover:text-black transition-colors duration-300">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span class="font-bold text-lg text-center">經典貪食蛇</span>
-                        </span>
-                    </a>
-
-                    <a href="https://skypai0326.github.io/portfolio2026/mouse.html" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col items-center justify-center p-8 bg-brandBlack text-brandWhite rounded-[30px] overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-48">
-                        <span class="absolute inset-0 w-full h-full bg-white scale-0 group-hover:scale-110 transition-transform duration-500 ease-out origin-center rounded-[30px]"></span>
-                        <span class="relative z-10 flex flex-col items-center gap-3 group-hover:text-black transition-colors duration-300">
-                            <!-- SVG for a computer mouse -->
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="7" y="3" width="10" height="18" rx="5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M12 7v4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="font-bold text-lg text-center">滑鼠連點工具</span>
-                        </span>
-                    </a>
-
-                    <a href="https://zero818test01.onrender.com" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col items-center justify-center p-8 bg-brandBlack text-brandWhite rounded-[30px] overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-48">
-                        <span class="absolute inset-0 w-full h-full bg-white scale-0 group-hover:scale-110 transition-transform duration-500 ease-out origin-center rounded-[30px]"></span>
-                        <span class="relative z-10 flex flex-col items-center gap-3 group-hover:text-black transition-colors duration-300">
-                            <span class="text-4xl" role="img" aria-label="crystal ball">🔮</span>
-                            <span class="font-bold text-lg text-center">今日運勢檢測</span>
-                        </span>
-                    </a>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="w-full py-24 px-6 md:px-12 bg-[var(--color-brand-white)]">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="text-5xl font-black uppercase tracking-tighter mb-16 text-center">Core<br>Competencies</h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <article class="bg-white p-10 rounded-[30px] border-2 border-gray-100 hover:border-[var(--color-brand-yellow)] hover:bg-[var(--color-brand-yellow)] hover:shadow-xl hover:animate-[shake_0.5s_ease-in-out] transform transition-all duration-300 group">
-                        <div class="text-5xl font-black text-gray-200 group-hover:text-[var(--color-brand-black)] transition-colors mb-6">01</div>
-                        <h3 class="text-2xl font-bold mb-4 uppercase tracking-wide">專業軟體應用</h3>
-                        <p class="text-gray-600 group-hover:text-black/80 font-medium transition-colors">
-                            精通 Adobe Illustrator、Adobe Photoshop、Adobe InDesign 與 Adobe Premiere Pro 等主流設計軟體。
-                        </p>
-                    </article>
-
-                    <article class="bg-white p-10 rounded-[30px] border-2 border-gray-100 hover:border-[var(--color-brand-yellow)] hover:bg-[var(--color-brand-yellow)] hover:shadow-xl hover:animate-[shake_0.5s_ease-in-out] transform transition-all duration-300 group">
-                        <div class="text-5xl font-black text-gray-200 group-hover:text-[var(--color-brand-black)] transition-colors mb-6">02</div>
-                        <h3 class="text-2xl font-bold mb-4 uppercase tracking-wide">視覺與平面設計</h3>
-                        <p class="text-gray-600 group-hover:text-black/80 font-medium transition-colors">
-                            擅長各類文宣、指導手冊、宣傳海報及網頁 Banner 設計，準確傳達品牌與活動價值。
-                        </p>
-                    </article>
-
-                    <article class="bg-white p-10 rounded-[30px] border-2 border-gray-100 hover:border-[var(--color-brand-yellow)] hover:bg-[var(--color-brand-yellow)] hover:shadow-xl hover:animate-[shake_0.5s_ease-in-out] transform transition-all duration-300 group">
-                        <div class="text-5xl font-black text-gray-200 group-hover:text-[var(--color-brand-black)] transition-colors mb-6">03</div>
-                        <h3 class="text-2xl font-bold mb-4 uppercase tracking-wide">社群行銷與經營</h3>
-                        <p class="text-gray-600 font-medium leading-relaxed group-hover:text-black/80 transition-colors">
-                            具備臉書（Facebook）粉絲專頁與微信公眾號的視覺設計、圖文排版與實務經營能力。
-                        </p>
-                    </article>
-
-                    <article class="bg-white p-10 rounded-[30px] border-2 border-gray-100 hover:border-[var(--color-brand-yellow)] hover:bg-[var(--color-brand-yellow)] hover:shadow-xl hover:animate-[shake_0.5s_ease-in-out] transform transition-all duration-300 group">
-                        <div class="text-5xl font-black text-gray-200 group-hover:text-[var(--color-brand-black)] transition-colors mb-6">04</div>
-                        <h3 class="text-2xl font-bold mb-4 uppercase tracking-wide">攝影與活動策劃</h3>
-                        <p class="text-gray-600 font-medium leading-relaxed group-hover:text-black/80 transition-colors">
-                            擁有活動紀錄、婚禮攝影及商品攝影專業；並能企劃與主持團康活動、團體動力營及未婚聯誼。
-                        </p>
-                    </article>
-
-                    <article class="bg-white p-10 rounded-[30px] border-2 border-gray-100 hover:border-[var(--color-brand-yellow)] hover:bg-[var(--color-brand-yellow)] hover:shadow-xl hover:animate-[shake_0.5s_ease-in-out] transform transition-all duration-300 group">
-                        <div class="text-5xl font-black text-gray-200 group-hover:text-[var(--color-brand-black)] transition-colors mb-6">05</div>
-                        <h3 class="text-2xl font-bold mb-4 uppercase tracking-wide">資訊與設計教學</h3>
-                        <p class="text-gray-600 font-medium leading-relaxed group-hover:text-black/80 transition-colors">
-                            長期投入 TQC+、ACA 等平面設計證照研習授課；近期更跨足 AI 科技應用，教授 AI 行政自動化與高效工作流（包含 Gemini、Make、n8n 等工具應用）實戰課程。
-                        </p>
-                    </article>
-                </div>
-
-                <div class="mt-32 border-t border-gray-200 pt-20">
-                    <h3 class="text-3xl md:text-5xl font-black text-center mb-16 uppercase tracking-tighter">Certifications</h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <!-- 使用 button 替換 div 提升無障礙體驗，並改用 data-* 綁定資料 -->
-                        <button type="button" class="cert-trigger text-left w-full bg-white p-4 rounded-[40px] border border-gray-100 shadow-sm hover:shadow-2xl hover:border-brandYellow transition-all duration-300 group block" data-cert-id="cert1">
-                            <div class="relative overflow-hidden rounded-[30px] aspect-[4/3] bg-gray-100 mb-6">
-                                <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/173854487?key=92c7e90fd8f2d5b74ab2f0f5b71a1d5d64c55f265e720128841961665dcaec4a" alt="Gemini 教職員認證" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                <div class="absolute inset-0 bg-brandYellow/90 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
-                                    </div>
-                                    <span class="font-bold text-black uppercase tracking-widest text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">View Details</span>
-                                </div>
-                            </div>
-                            <div class="px-4 pb-4 text-center">
-                                <h4 class="text-xl font-bold mb-2">Gemini 教職員認證</h4>
-                                <p class="text-gray-500 text-sm font-medium line-clamp-2">證明您清楚瞭解 Gemini 的用途，並能負責任地運用 Google AI 提升研究效率、激發學生學習熱情，以及設計創新課程。</p>
-                            </div>
-                        </button>
-
-                        <button type="button" class="cert-trigger text-left w-full bg-white p-4 rounded-[40px] border border-gray-100 shadow-sm hover:shadow-2xl hover:border-brandYellow transition-all duration-300 group block" data-cert-id="cert2">
-                            <div class="relative overflow-hidden rounded-[30px] aspect-[4/3] bg-gray-100 mb-6">
-                                <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/173853695" alt="Gemini 大學生認證" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                <div class="absolute inset-0 bg-brandYellow/90 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
-                                    </div>
-                                    <span class="font-bold text-black uppercase tracking-widest text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">View Details</span>
-                                </div>
-                            </div>
-                            <div class="px-4 pb-4 text-center">
-                                <h4 class="text-xl font-bold mb-2">Gemini 大學生認證</h4>
-                                <p class="text-gray-500 text-sm font-medium line-clamp-2">證明您清楚瞭解 Gemini 的用途，並能負責任地運用 Google AI 執行進階研究、確保學術嚴謹性，以及提升專業素養。</p>
-                            </div>
-                        </button>
-
-                        <button type="button" class="cert-trigger text-left w-full bg-white p-4 rounded-[40px] border border-gray-100 shadow-sm hover:shadow-2xl hover:border-brandYellow transition-all duration-300 group block" data-cert-id="cert3">
-                            <div class="relative overflow-hidden rounded-[30px] aspect-[4/3] bg-gray-100 mb-6">
-                                <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/173631469" alt="Gemini 教育家認證" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                <div class="absolute inset-0 bg-brandYellow/90 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
-                                    </div>
-                                    <span class="font-bold text-black uppercase tracking-widest text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">View Details</span>
-                                </div>
-                            </div>
-                            <div class="px-4 pb-4 text-center">
-                                <h4 class="text-xl font-bold mb-2">Gemini 教育家認證</h4>
-                                <p class="text-gray-500 text-sm font-medium line-clamp-2">證明您清楚瞭解 Gemini 的用途，並能負責任地運用 Google AI 提升效率、引導學生順利學習，創新學習體驗。</p>
-                            </div>
-                        </button>
-                        
-                        <div class="group relative flex flex-col items-center justify-center p-8 bg-gray-50 text-gray-400 rounded-[40px] border-2 border-dashed border-gray-300 min-h-[300px] cursor-not-allowed">
-                            <span class="relative z-10 flex flex-col items-center gap-4">
-                                <svg class="w-12 h-12 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                                <span class="font-bold text-lg text-center uppercase tracking-widest">More to Come</span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 修復先前斷裂的 div 結構，並補回標準化的表單 -->
-        <section id="works" class="w-full py-24 px-6 md:px-12 bg-brandBlack text-brandWhite relative z-20">
-            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
-                
-                <!-- 表單區塊 (標準化 id, for, type) -->
-                <div class="w-full lg:w-1/2 order-2 lg:order-1">
-                    <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8">Contact Me</h2>
-                    <form class="space-y-6">
-                        <div>
-                            <label for="contactName" class="block text-sm font-bold uppercase tracking-widest mb-2 text-gray-400">Name</label>
-                            <input type="text" id="contactName" name="name" class="w-full bg-gray-900 border border-gray-800 rounded-2xl p-4 text-white focus:outline-none focus:border-brandYellow transition" required>
-                        </div>
-                        <div>
-                            <label for="contactEmail" class="block text-sm font-bold uppercase tracking-widest mb-2 text-gray-400">Email</label>
-                            <input type="email" id="contactEmail" name="email" class="w-full bg-gray-900 border border-gray-800 rounded-2xl p-4 text-white focus:outline-none focus:border-brandYellow transition" required>
-                        </div>
-                        <div>
-                            <label for="contactMessage" class="block text-sm font-bold uppercase tracking-widest mb-2 text-gray-400">Message</label>
-                            <textarea id="contactMessage" name="message" rows="4" class="w-full bg-gray-900 border border-gray-800 rounded-2xl p-4 text-white focus:outline-none focus:border-brandYellow transition" required></textarea>
-                        </div>
-                        <button type="submit" class="w-full md:w-auto bg-brandYellow text-brandBlack font-black uppercase tracking-widest py-4 px-10 rounded-full hover:bg-white transition-colors duration-300">
-                            Send Message
-                        </button>
-                    </form>
-                </div>
-
-                <!-- 原有的圖片區塊 -->
-                <div class="w-full lg:w-1/2 order-1 lg:order-2">
-                    <div class="relative aspect-square max-w-md mx-auto rounded-full overflow-hidden bg-gray-800 border-8 border-brandYellow/20">
-                        <img src="https://placehold.co/600x600/333333/cccccc?text=SEO+Content" alt="SEO Project" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition duration-500">
-                    </div>
-                </div>
-                
-            </div>
-        </section>
-    </main>
-
-    <footer class="w-full py-12 px-6 bg-brandBlack text-white border-t border-gray-900">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
-            <div class="text-3xl font-black tracking-tighter mb-4 md:mb-0">BCW.</div>
-            
-            <div class="text-gray-600 text-xs font-bold mt-8 md:mt-0 uppercase tracking-widest">
-                © 2026 白辰幃 Bai Chen-Wei.
-            </div>
+      <!-- Right: Subtitle & Total Badge -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col text-right">
+          <span class="text-xs font-serif text-editorial-ink tracking-widest">連結窗口</span>
+          <span class="text-[10px] font-display text-editorial-muted tracking-wider">PORTFOLIO PORTAL</span>
         </div>
-    </footer>
-
-    <!-- Certificate Modal -->
-    <div id="certModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
-        <!-- 移除 inline onclick，改由腳本綁定 -->
-        <div id="certModalBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
         
-        <div id="certModalPanel" class="relative w-full max-w-5xl bg-white rounded-[40px] overflow-hidden flex flex-col md:flex-row shadow-2xl transform scale-95 opacity-0 transition-all duration-300 z-10">
-            
-            <!-- 加入 type="button" 與 aria-label -->
-            <button type="button" id="closeCertModalBtn" aria-label="關閉認證視窗" class="absolute top-4 right-4 z-20 w-12 h-12 bg-black/10 hover:bg-brandYellow text-black rounded-full flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brandBlack">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="w-full md:w-3/5 bg-gray-100 flex items-center justify-center p-6 md:p-12 border-b md:border-b-0 md:border-r border-gray-200">
-                <img id="modalImg" src="" alt="Certificate Detailed" class="w-full h-auto max-h-[50vh] md:max-h-[70vh] object-contain shadow-md rounded-xl">
-            </div>
-
-            <div class="w-full md:w-2/5 p-8 md:p-12 flex flex-col justify-center bg-white">
-                <div class="w-12 h-1 bg-brandYellow mb-6"></div>
-                <h3 id="modalTitle" class="text-2xl md:text-3xl font-black mb-4 tracking-tight leading-snug text-brandBlack"></h3>
-                <div class="space-y-4">
-                    <p id="modalDesc" class="text-gray-600 font-medium leading-relaxed"></p>
-                    <p id="modalDate" class="text-sm font-bold text-gray-400 uppercase tracking-widest mt-6 pt-6 border-t border-gray-100"></p>
-                </div>
-            </div>
+        <div class="flex items-center space-x-2 bg-editorial-card border border-editorial-border px-3 py-1.5 rounded-sm">
+          <svg class="w-3.5 h-3.5 text-editorial-akane" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="text-xs font-serif font-semibold text-editorial-ink">全 12 名</span>
         </div>
+      </div>
+
     </div>
+  </header>
 
-    <script>
-        const certData = {
-            cert1: {
-                img: "https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/173854487?key=92c7e90fd8f2d5b74ab2f0f5b71a1d5d64c55f265e720128841961665dcaec4a",
-                title: "Gemini 教職員認證",
-                desc: "證明您清楚瞭解 Gemini 的用途，並能負責任地運用 Google AI 提升研究效率、激發學生學習熱情，以及設計創新課程。此認證涵蓋如何透過 AI 工具大幅提升學術與行政效率，並將其融入教材中創造優質體驗。",
-                date: "Issued by Google"
-            },
-            cert2: {
-                img: "https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/173853695",
-                title: "Gemini 大學生認證",
-                desc: "證明您清楚瞭解 Gemini 的用途，並能負責任地運用 Google AI 執行進階研究、確保學術嚴謹性，以及提升專業素養。展現了在高等教育環境中善用 AI 輔助資料蒐集，同時嚴格遵守學術倫理的能力。",
-                date: "Issued by Google"
-            },
-            cert3: {
-                img: "https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/173631469",
-                title: "Gemini 教育家認證",
-                desc: "證明您清楚瞭解 Gemini 的用途，並能負責任地運用 Google AI 提升效率、引導學生順利學習，創新學習體驗。代表具備將前瞻 AI 技術無縫融入教學現場的專業能力，並成為引導學生正確使用 AI 的領航者。",
-                date: "Issued by Google"
-            }
-        };
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+    
+    <!-- Hero Banner with Japanese Magazine Layout -->
+    <section class="mb-10 relative">
+      <div class="bg-editorial-card border border-editorial-border rounded-xl p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-sm">
+        
+        <!-- Background SVG Decorative Crest (Japanese Shippo geometric overlay) -->
+        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-5 pointer-events-none overflow-hidden flex items-center justify-end">
+          <svg class="w-[600px] h-[600px] text-editorial-ink" viewBox="0 0 200 200" fill="currentColor">
+            <defs>
+              <pattern id="shippoPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="0" cy="0" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="40" cy="0" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="0" cy="40" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="40" cy="40" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#shippoPattern)"/>
+          </svg>
+        </div>
 
-        const modal = document.getElementById('certModal');
-        const backdrop = document.getElementById('certModalBackdrop');
-        const panel = document.getElementById('certModalPanel');
-        const closeBtn = document.getElementById('closeCertModalBtn');
-        const certTriggers = document.querySelectorAll('.cert-trigger');
+        <!-- Corner Registration SVG Crosshairs -->
+        <div class="absolute top-3 left-3 text-editorial-line">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+            <path d="M0 8h16M8 0v16" stroke-width="0.75"/>
+          </svg>
+        </div>
+        <div class="absolute top-3 right-3 text-editorial-line">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+            <path d="M0 8h16M8 0v16" stroke-width="0.75"/>
+          </svg>
+        </div>
 
-        // 打開 Modal 函數
-        function openCertModal(certId) {
-            const data = certData[certId];
-            if (!data) return;
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          
+          <!-- Left Column: Magazine Typography Header -->
+          <div class="lg:col-span-8 space-y-5">
             
-            document.getElementById('modalImg').src = data.img;
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalDesc').innerText = data.desc;
-            document.getElementById('modalDate').innerText = data.date;
-
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; 
+            <!-- Issue Tagline with SVG Crest -->
+            <div class="inline-flex items-center space-x-2.5 bg-editorial-sand/70 text-editorial-ink px-3.5 py-1.5 rounded-full border border-editorial-border text-xs font-serif">
+              <svg class="w-3.5 h-3.5 text-editorial-akane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 3v6m0 6v6M3 12h6m6 0h6"/>
+              </svg>
+              <span class="font-display font-semibold tracking-wider">OFFICIAL REPOSITORY DIRECTORY</span>
+              <span class="text-editorial-line">|</span>
+              <span class="text-editorial-muted">2026 SPRING EDITION</span>
+            </div>
             
-            void modal.offsetWidth; // Trigger reflow
+            <!-- Main Title & Subtitle Display -->
+            <div>
+              <div class="text-xs sm:text-sm font-serif text-editorial-akane tracking-widest font-semibold mb-1 flex items-center gap-2">
+                <span>連結窗口</span>
+                <div class="w-8 h-px bg-editorial-akane"></div>
+                <span class="font-display text-[11px] text-editorial-muted tracking-widest">PORTFOLIO INDEX</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-serif font-black tracking-wide text-editorial-ink leading-tight">
+                健行2026年第2期<br class="hidden sm:inline">學員線上履歷
+              </h2>
+            </div>
             
-            backdrop.classList.remove('opacity-0');
-            backdrop.classList.add('opacity-100');
-            panel.classList.remove('opacity-0', 'scale-95');
-            panel.classList.add('opacity-100', 'scale-100');
-            
-            // 聚焦於關閉按鈕以提升無障礙體驗
-            closeBtn.focus();
-        }
+            <p class="text-sm sm:text-base text-editorial-inkLight font-sans font-light leading-relaxed max-w-2xl">
+              本平台彙整健行 2026 年第 2 期全體學員之個人網頁、專案作品集與工程技術履歷。提供便捷的快速索引、線上即時預覽與網址存取服務。
+            </p>
+          </div>
 
-        // 關閉 Modal 函數
-        function closeCertModal() {
-            backdrop.classList.remove('opacity-100');
-            backdrop.classList.add('opacity-0');
-            panel.classList.remove('opacity-100', 'scale-100');
-            panel.classList.add('opacity-0', 'scale-95');
+          <!-- Right Column: Vertical Japanese Editorial Stamp & Geometry -->
+          <div class="lg:col-span-4 flex justify-start lg:justify-end items-center">
+            <div class="flex items-center space-x-4 bg-editorial-sand/40 p-4 sm:p-5 rounded-lg border border-editorial-border/80">
+              
+              <!-- Traditional Vertical Japanese Text -->
+              <div class="vertical-rl font-serif text-xs tracking-spread text-editorial-inkLight space-y-1 py-1">
+                <span class="text-editorial-muted">健行科技大學專案</span>
+                <span class="font-bold text-editorial-ink">全十二名學員作品總覽</span>
+              </div>
+              
+              <div class="w-px h-28 bg-editorial-line"></div>
 
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                document.body.style.overflow = ''; 
-            }, 300);
-        }
+              <!-- Double Seal Box with Custom SVG Decorative Icons -->
+              <div class="flex flex-col space-y-3 items-center">
+                <div class="hanko-stamp w-10 h-14 rounded-sm flex items-center justify-center font-bold text-[11px] tracking-tighter leading-tight select-none">
+                  特輯<br>集成
+                </div>
+                <svg class="w-6 h-6 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z"/>
+                  <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                </svg>
+              </div>
 
-        // 綁定所有認證按鈕點擊事件
-        certTriggers.forEach(trigger => {
-            trigger.addEventListener('click', function() {
-                const certId = this.getAttribute('data-cert-id');
-                openCertModal(certId);
-            });
-        });
+            </div>
+          </div>
 
-        // 綁定關閉事件
-        closeBtn.addEventListener('click', closeCertModal);
-        backdrop.addEventListener('click', closeCertModal);
+        </div>
+      </div>
+    </section>
 
-        // 綁定 ESC 鍵關閉
-        document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
-                closeCertModal();
-            }
-        });
-    </script>
-</body>
-</html>
+    <!-- Editorial Control Bar: Search, Category Filter, and View Switcher -->
+    <section class="mb-8 space-y-4">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Search Input Bar with SVG Icon -->
+        <div class="relative flex-1 max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-editorial-muted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="搜尋學員姓名、GitHub 帳號或專案路徑..." 
+            class="w-full pl-10 pr-9 py-2.5 bg-editorial-card border border-editorial-border rounded-lg text-sm text-editorial-ink placeholder-editorial-muted focus:outline-none focus:border-editorial-ink focus:ring-1 focus:ring-editorial-ink transition-all shadow-sm"
+          >
+          <button 
+            id="clearSearch" 
+            class="absolute inset-y-0 right-0 pr-3 flex items-center text-editorial-muted hover:text-editorial-ink hidden"
+            title="清除輸入"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filter & View Layout Controls -->
+        <div class="flex items-center justify-between md:justify-end space-x-3">
+          
+          <span id="resultCount" class="text-xs text-editorial-muted font-serif shrink-0">
+            共 12 筆資料
+          </span>
+          
+          <div class="h-4 w-px bg-editorial-line hidden sm:block"></div>
+
+          <!-- View Switcher (Magazine Cards vs Editorial List) -->
+          <div class="inline-flex bg-editorial-card border border-editorial-border rounded-lg p-1 space-x-1 shadow-sm">
+            <button 
+              id="viewGridBtn" 
+              class="px-2.5 py-1.5 rounded flex items-center space-x-1.5 text-xs font-serif bg-editorial-sand text-editorial-ink font-semibold transition-all cursor-pointer"
+              title="雜誌卡片視圖"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+              </svg>
+              <span class="hidden sm:inline">卡片編排</span>
+            </button>
+            <button 
+              id="viewListBtn" 
+              class="px-2.5 py-1.5 rounded flex items-center space-x-1.5 text-xs font-serif text-editorial-muted hover:text-editorial-ink transition-all cursor-pointer"
+              title="刊物目錄清單"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16M4 6v.01M4 12v.01M4 18v.01"/>
+              </svg>
+              <span class="hidden sm:inline">目錄索引</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Directory Cards Grid Container (Pre-rendered for instantaneous Canvas preview) -->
+    <section id="portfolioContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Member 01 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 01</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">miay11343-sudo</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">線上履歷</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">楊芮瑜</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>Resume</span>
+              </div>
+            </div>
+            <div class="hanko-stamp w-8 h-8 rounded-xs text-[10px] font-bold flex items-center justify-center shrink-0 select-none">登錄</div>
+          </div>
+          <div class="bg-editorial-sand/50 p-2.5 rounded-lg border border-editorial-border text-[11px] font-mono text-editorial-inkLight break-all select-all mb-5 leading-relaxed flex items-start space-x-2">
+            <svg class="w-3.5 h-3.5 text-editorial-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span>https://miay11343-sudo.github.io/Resume/</span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-editorial-border relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="openPreviewModal(1)" class="flex-1 py-2 px-2 text-xs font-serif text-editorial-ink bg-editorial-sand/80 hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-editorial-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>預覽</span>
+          </button>
+          <button type="button" onclick="copyToClipboard('https://miay11343-sudo.github.io/Resume/', '楊芮瑜')" class="py-2 px-3 text-xs font-serif text-editorial-muted hover:text-editorial-ink bg-editorial-card hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>複製</span>
+          </button>
+          <a href="https://miay11343-sudo.github.io/Resume/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 text-xs font-serif text-center bg-editorial-ink text-editorial-paper hover:bg-editorial-akane rounded-lg transition-colors flex items-center justify-center space-x-1 shadow-sm">
+            <span>前往窗口</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Member 02 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 02</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">a0900271071-hash</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">專案作品集</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">劉向榮</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>portfolio</span>
+              </div>
+            </div>
+            <div class="hanko-stamp w-8 h-8 rounded-xs text-[10px] font-bold flex items-center justify-center shrink-0 select-none">登錄</div>
+          </div>
+          <div class="bg-editorial-sand/50 p-2.5 rounded-lg border border-editorial-border text-[11px] font-mono text-editorial-inkLight break-all select-all mb-5 leading-relaxed flex items-start space-x-2">
+            <svg class="w-3.5 h-3.5 text-editorial-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span>https://a0900271071-hash.github.io/portfolio/</span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-editorial-border relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="openPreviewModal(2)" class="flex-1 py-2 px-2 text-xs font-serif text-editorial-ink bg-editorial-sand/80 hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-editorial-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>預覽</span>
+          </button>
+          <button type="button" onclick="copyToClipboard('https://a0900271071-hash.github.io/portfolio/', '劉向榮')" class="py-2 px-3 text-xs font-serif text-editorial-muted hover:text-editorial-ink bg-editorial-card hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>複製</span>
+          </button>
+          <a href="https://a0900271071-hash.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 text-xs font-serif text-center bg-editorial-ink text-editorial-paper hover:bg-editorial-akane rounded-lg transition-colors flex items-center justify-center space-x-1 shadow-sm">
+            <span>前往窗口</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Member 03 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 03</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">win880623-droid</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">專案作品集</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">黃楚昀</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>portfolio</span>
+              </div>
+            </div>
+            <div class="hanko-stamp w-8 h-8 rounded-xs text-[10px] font-bold flex items-center justify-center shrink-0 select-none">登錄</div>
+          </div>
+          <div class="bg-editorial-sand/50 p-2.5 rounded-lg border border-editorial-border text-[11px] font-mono text-editorial-inkLight break-all select-all mb-5 leading-relaxed flex items-start space-x-2">
+            <svg class="w-3.5 h-3.5 text-editorial-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span>https://win880623-droid.github.io/portfolio/</span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-editorial-border relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="openPreviewModal(3)" class="flex-1 py-2 px-2 text-xs font-serif text-editorial-ink bg-editorial-sand/80 hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-editorial-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>預覽</span>
+          </button>
+          <button type="button" onclick="copyToClipboard('https://win880623-droid.github.io/portfolio/', '黃楚昀')" class="py-2 px-3 text-xs font-serif text-editorial-muted hover:text-editorial-ink bg-editorial-card hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>複製</span>
+          </button>
+          <a href="https://win880623-droid.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 text-xs font-serif text-center bg-editorial-ink text-editorial-paper hover:bg-editorial-akane rounded-lg transition-colors flex items-center justify-center space-x-1 shadow-sm">
+            <span>前往窗口</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Member 04 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 04</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">jacklo071130</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">專案作品集</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">羅其彥</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>portfolio</span>
+              </div>
+            </div>
+            <div class="hanko-stamp w-8 h-8 rounded-xs text-[10px] font-bold flex items-center justify-center shrink-0 select-none">登錄</div>
+          </div>
+          <div class="bg-editorial-sand/50 p-2.5 rounded-lg border border-editorial-border text-[11px] font-mono text-editorial-inkLight break-all select-all mb-5 leading-relaxed flex items-start space-x-2">
+            <svg class="w-3.5 h-3.5 text-editorial-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span>https://jacklo071130.github.io/portfolio/</span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-editorial-border relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="openPreviewModal(4)" class="flex-1 py-2 px-2 text-xs font-serif text-editorial-ink bg-editorial-sand/80 hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-editorial-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>預覽</span>
+          </button>
+          <button type="button" onclick="copyToClipboard('https://jacklo071130.github.io/portfolio/', '羅其彥')" class="py-2 px-3 text-xs font-serif text-editorial-muted hover:text-editorial-ink bg-editorial-card hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>複製</span>
+          </button>
+          <a href="https://jacklo071130.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 text-xs font-serif text-center bg-editorial-ink text-editorial-paper hover:bg-editorial-akane rounded-lg transition-colors flex items-center justify-center space-x-1 shadow-sm">
+            <span>前往窗口</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Member 05 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 05</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">c0987598841-cloud</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">專案作品集</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">蔡美玲</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>portfolio</span>
+              </div>
+            </div>
+            <div class="hanko-stamp w-8 h-8 rounded-xs text-[10px] font-bold flex items-center justify-center shrink-0 select-none">登錄</div>
+          </div>
+          <div class="bg-editorial-sand/50 p-2.5 rounded-lg border border-editorial-border text-[11px] font-mono text-editorial-inkLight break-all select-all mb-5 leading-relaxed flex items-start space-x-2">
+            <svg class="w-3.5 h-3.5 text-editorial-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span>https://c0987598841-cloud.github.io/portfolio/</span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-editorial-border relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="openPreviewModal(5)" class="flex-1 py-2 px-2 text-xs font-serif text-editorial-ink bg-editorial-sand/80 hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-editorial-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>預覽</span>
+          </button>
+          <button type="button" onclick="copyToClipboard('https://c0987598841-cloud.github.io/portfolio/', '蔡美玲')" class="py-2 px-3 text-xs font-serif text-editorial-muted hover:text-editorial-ink bg-editorial-card hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>複製</span>
+          </button>
+          <a href="https://c0987598841-cloud.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 text-xs font-serif text-center bg-editorial-ink text-editorial-paper hover:bg-editorial-akane rounded-lg transition-colors flex items-center justify-center space-x-1 shadow-sm">
+            <span>前往窗口</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Member 06 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 06</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">amywu057728-lab</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">線上履歷</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">吳佩蓉</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>Resume</span>
+              </div>
+            </div>
+            <div class="hanko-stamp w-8 h-8 rounded-xs text-[10px] font-bold flex items-center justify-center shrink-0 select-none">登錄</div>
+          </div>
+          <div class="bg-editorial-sand/50 p-2.5 rounded-lg border border-editorial-border text-[11px] font-mono text-editorial-inkLight break-all select-all mb-5 leading-relaxed flex items-start space-x-2">
+            <svg class="w-3.5 h-3.5 text-editorial-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span>https://amywu057728-lab.github.io/Resume/</span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-editorial-border relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="openPreviewModal(6)" class="flex-1 py-2 px-2 text-xs font-serif text-editorial-ink bg-editorial-sand/80 hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-editorial-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>預覽</span>
+          </button>
+          <button type="button" onclick="copyToClipboard('https://amywu057728-lab.github.io/Resume/', '吳佩蓉')" class="py-2 px-3 text-xs font-serif text-editorial-muted hover:text-editorial-ink bg-editorial-card hover:bg-editorial-sand rounded-lg border border-editorial-border transition-colors flex items-center space-x-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>複製</span>
+          </button>
+          <a href="https://amywu057728-lab.github.io/Resume/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 text-xs font-serif text-center bg-editorial-ink text-editorial-paper hover:bg-editorial-akane rounded-lg transition-colors flex items-center justify-center space-x-1 shadow-sm">
+            <span>前往窗口</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Member 07 -->
+      <article class="magazine-card bg-editorial-card border border-editorial-border rounded-xl p-6 flex flex-col justify-between relative group overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3 mb-4">
+            <div class="flex items-center space-x-2">
+              <span class="font-display text-sm text-editorial-akane font-bold tracking-wider">№ 07</span>
+              <span class="text-editorial-line">/</span>
+              <span class="text-[11px] font-mono text-editorial-muted truncate max-w-[130px]">sunny0989586795-gif</span>
+            </div>
+            <span class="text-[10px] font-serif text-editorial-matcha bg-editorial-sand px-2 py-0.5 rounded border border-editorial-border/60">專案作品集</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-serif font-black text-editorial-ink tracking-widest group-hover:text-editorial-akane transition-colors">許純菁</h3>
+              <div class="mt-1 flex items-center space-x-1.5 text-xs text-editorial-muted font-mono">
+                <svg class="w-3 h-3 text-editorial-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor"
